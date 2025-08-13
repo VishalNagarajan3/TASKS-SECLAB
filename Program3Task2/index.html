@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Duplicates</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Remove Duplicates from Array</h2>
+    <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas">
+    <button onclick="removeDuplicates()">Remove Duplicates</button>
+    <p id="output"></p>
+
+    <script>
+        function removeDuplicates() {
+            let arr = document.getElementById("arrayInput").value
+                        .split(",")
+                        .map(num => Number(num.trim()));
+            let uniqueArr = [...new Set(arr)];
+            document.getElementById("output").textContent = "[" + uniqueArr.join(", ") + "]";
+        }
+    </script>
+
+</body>
+</html>

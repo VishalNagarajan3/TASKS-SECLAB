@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuckGenerator</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 50px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Lucky Number Generator</h2>
+  <input type="text" placeholder="Enter Your Name" id="username">
+  <button onclick="luck()">Check Your Luck</button>
+  <h2 id="luck">Your Lucky Number is:</h2>
+
+  <script>
+    function luck() {
+    var name = document.getElementById("username").value;
+    var a = Math.round(Math.random() * 100);
+    document.getElementById("luck").innerText = name + "'s Lucky Number Is: " + a;
+}
+  </script>
+</body>
+</html>

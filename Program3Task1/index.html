@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Reverser</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        textarea, button {
+            margin: 5px;
+            padding: 8px;
+            font-size: 16px;
+        }
+        p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Reverse Each Word</h2>
+    <input id="para" placeholder="Enter text" ></input>
+    <button onclick="reverseWords()">Reverse</button>
+    <p id="output"></p>
+
+    <script>
+        function reverseWords() {
+            const text = document.getElementById("para").value;
+            const result = text
+                .split(" ")
+                .map(word => word.split("").reverse().join(""))
+                .join(" ");
+            document.getElementById("output").textContent = result;
+        }
+    </script>
+</body>
+</html>
